@@ -37,7 +37,7 @@ export default {
         {
           type: "GAME",
           urls: [
-            { title: "Hero", url: "/components/hero" },
+            { title: "Champion Portrait", url: "/components/champion-portrait" },
             // {title: 'Blood', url: '/components/blood'},
             { title: "Badge", url: "/components/badge" },
           ],

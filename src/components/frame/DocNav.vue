@@ -54,7 +54,7 @@ export default {
           { title: "Collapse", path: "/components/collapse" },
         ] },
         { title: "League", links: [
-          { title: "Hero", path: "/components/hero" },
+          { title: "Champion Portrait", path: "/components/champion-portrait" },
         ] },
       ],
     };

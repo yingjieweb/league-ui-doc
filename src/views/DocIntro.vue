@@ -50,9 +50,9 @@ export default {
     return {
       features: [
         {
-          title: "Hero",
+          title: "Champion Portrait",
           description: "Show champion portraits and selection states.",
-          path: "/components/hero",
+          path: "/components/champion-portrait",
           image: irelia,
           imagePosition: "center 12%",
         },

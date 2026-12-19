@@ -12,7 +12,7 @@ import DocPromotion from "../views/DocPromotion"
 import DocDesign from "../components/detail/DocDesign"
 import DocLayout from "../components/detail/DocLayout"
 import DocContainer from "../components/detail/DocContainer"
-import DocHero from "../components/detail/DocHero"
+import DocChampionPortrait from "../components/detail/DocChampionPortrait"
 import DocBadge from "../components/detail/DocBadge"
 import DocIcon from "../components/detail/DocIcon"
 import DocButton from "../components/detail/DocButton"
@@ -67,9 +67,9 @@ const routes = [
     component: DocContainer
   },
   {
-    path: '/components/hero',
-    name: 'hero',
-    component: DocHero
+    path: '/components/champion-portrait',
+    name: 'champion-portrait',
+    component: DocChampionPortrait
   },
   {
     path: '/components/badge',
