@@ -3,7 +3,7 @@
     <doc-post>
       <h1>Button</h1>
 
-      <section v-if="showLockDemo" class="lock-demo" aria-labelledby="lock-demo-title">
+      <section class="lock-demo" aria-labelledby="lock-demo-title">
         <img class="lock-demo__portrait" src="../../assets/images/irelia.jpg" alt="">
         <div class="lock-demo__details">
           <h2 id="lock-demo-title">Irelia</h2>
@@ -94,11 +94,9 @@
         <code class="html">{{sample.group}}</code>
       </pre>
 
-      <template v-if="showLockDemo">
-        <h2>Link Button</h2>
-        <p>Set <code>href</code> to render a link with Button styling. Standard link attributes such as <code>target</code> and <code>rel</code> are supported.</p>
-        <lol-button href="https://github.com/yingjieweb/league-ui" target="_blank" rel="noopener noreferrer">View on GitHub ↗</lol-button>
-      </template>
+      <h2>Link Button</h2>
+      <p>Set <code>href</code> to render a link with Button styling. Standard link attributes such as <code>target</code> and <code>rel</code> are supported.</p>
+      <lol-button href="https://github.com/yingjieweb/league-ui" target="_blank" rel="noopener noreferrer">View on GitHub ↗</lol-button>
 
       <!--Properties-->
       <h2>Properties</h2>
@@ -119,10 +117,10 @@
         <tr>
           <td>type</td><td>Set type of LolButton</td><td>String</td><td>"primary"</td>
         </tr>
-        <tr v-if="showLockDemo">
+        <tr>
           <td>href</td><td>Render as a link to this URL</td><td>String</td><td>-</td>
         </tr>
-        <tr v-if="showLockDemo">
+        <tr>
           <td>disabled</td><td>Prevent mouse and keyboard activation</td><td>Boolean</td><td>false</td>
         </tr>
         </tbody>
@@ -140,7 +138,6 @@
       return {
         sample,
         isLoading: true,
-        showLockDemo: __LEAGUE_UI_LOCAL__,
         locking: false,
         locked: false,
         lockTimer: null,

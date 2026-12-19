@@ -13,8 +13,7 @@
     <h2>Links</h2>
     <ul class="social-links">
       <li v-for="link in links" :key="link.title">
-        <component
-          :is="linkComponent"
+        <lol-button
           class="social-link"
           :href="link.url"
           :target="link.external ? '_blank' : null"
@@ -24,7 +23,7 @@
             <span>{{ link.title }}</span>
             <span aria-hidden="true">{{ link.external ? '↗' : '→' }}</span>
           </span>
-        </component>
+        </lol-button>
       </li>
     </ul>
     <p class="project-feedback">Found a bug or have an idea for League UI? <a href="https://github.com/yingjieweb/league-ui/issues">Open a GitHub issue</a>.</p>
@@ -36,7 +35,6 @@ export default {
   name: "DocSocial",
   data() {
     return {
-      linkComponent: __LEAGUE_UI_LOCAL__ ? "lol-button" : "a",
       links: [
         { title: "Website", url: "https://yingjieweb.vercel.app/", external: true },
         { title: "GitHub", url: "https://github.com/yingjieweb", external: true },
@@ -154,13 +152,6 @@ export default {
   height: 100%;
   color: var(--site-text);
   text-decoration: none;
-}
-
-.social-link:not(.lol-button) {
-  align-items: center;
-  padding: 0 15px;
-  border: 1px solid var(--site-border);
-  background: var(--site-panel);
 }
 
 .social-link ::v-deep .lol-button-content,
