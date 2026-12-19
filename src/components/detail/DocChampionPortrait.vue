@@ -3,96 +3,92 @@
     <doc-post>
       <h1>Champion Portrait</h1>
       <p>Display a champion portrait with an optional selected state.</p>
-      <p v-if="!portraitAvailable">This component is available in the development build.</p>
-      <template v-else>
-        <h2>Champion select</h2>
-        <section class="champion-select" aria-label="Champion select">
-          <div class="champion-select__controls">
-            <label>
-              Champion
-              <input v-model.trim="query" type="search" placeholder="Search champions">
-            </label>
-            <p aria-live="polite">Selected <strong>{{ selectedName }}</strong></p>
-          </div>
-          <ul v-if="filteredChampions.length" class="champion-select__grid">
-            <li v-for="[id, name] in filteredChampions" :key="id">
-              <lol-champion-portrait
-                :champion="id"
-                :url="portrait(id)"
-                :aria-label="name"
-                :title="name"
-                :is-active="id === selected"
-                @click="selected = id"
-              ></lol-champion-portrait>
-              <span>{{ name }}</span>
-            </li>
-          </ul>
-          <p v-else>No champions match your search.</p>
-        </section>
-        <pre>
-          <code class="html">{{sample.basic}}</code>
-        </pre>
-
-        <h2>Custom portrait</h2>
-        <p>You can also use your own image by setting <code>url</code>.</p>
-        <div class="sample">
-          <lol-champion-portrait :url="portrait('Vi')" aria-label="Vi"></lol-champion-portrait>
-          <lol-champion-portrait :url="portrait('Poppy')" aria-label="Poppy"></lol-champion-portrait>
-          <lol-champion-portrait :url="portrait('Nidalee')" aria-label="Nidalee"></lol-champion-portrait>
+      <h2>Champion select</h2>
+      <section class="champion-select" aria-label="Champion select">
+        <div class="champion-select__controls">
+          <label>
+            Champion
+            <input v-model.trim="query" type="search" placeholder="Search champions">
+          </label>
+          <p aria-live="polite">Selected <strong>{{ selectedName }}</strong></p>
         </div>
-        <pre>
-          <code class="html">{{sample.url}}</code>
-        </pre>
+        <ul v-if="filteredChampions.length" class="champion-select__grid">
+          <li v-for="[id, name] in filteredChampions" :key="id">
+            <lol-champion-portrait
+              :champion="id"
+              :url="portrait(id)"
+              :aria-label="name"
+              :title="name"
+              :is-active="id === selected"
+              @click="selected = id"
+            ></lol-champion-portrait>
+            <span>{{ name }}</span>
+          </li>
+        </ul>
+        <p v-else>No champions match your search.</p>
+      </section>
+      <pre>
+        <code class="html">{{sample.basic}}</code>
+      </pre>
 
-        <h2>Size</h2>
-        <p>Choose <code>small</code>, <code>middle</code> (default), or <code>large</code>.</p>
-        <div class="sample">
-          <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="small"></lol-champion-portrait>
-          <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="middle"></lol-champion-portrait>
-          <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="large"></lol-champion-portrait>
-        </div>
-        <pre>
-          <code class="html">{{sample.size}}</code>
-        </pre>
+      <h2>Custom portrait</h2>
+      <p>You can also use your own image by setting <code>url</code>.</p>
+      <div class="sample">
+        <lol-champion-portrait :url="portrait('Vi')" aria-label="Vi"></lol-champion-portrait>
+        <lol-champion-portrait :url="portrait('Poppy')" aria-label="Poppy"></lol-champion-portrait>
+        <lol-champion-portrait :url="portrait('Nidalee')" aria-label="Nidalee"></lol-champion-portrait>
+      </div>
+      <pre>
+        <code class="html">{{sample.url}}</code>
+      </pre>
 
-        <h2>Active</h2>
-        <p>Use <code>is-active</code> to mark the selected portrait.</p>
-        <div class="sample">
-          <lol-champion-portrait champion="JarvanIV" :url="portrait('JarvanIV')" :is-active="false"></lol-champion-portrait>
-          <lol-champion-portrait style="margin-left: 14px;" champion="JarvanIV" :url="portrait('JarvanIV')" :is-active="true"></lol-champion-portrait>
-        </div>
-        <pre>
-          <code class="html">{{sample.active}}</code>
-        </pre>
+      <h2>Size</h2>
+      <p>Choose <code>small</code>, <code>middle</code> (default), or <code>large</code>.</p>
+      <div class="sample">
+        <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="small"></lol-champion-portrait>
+        <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="middle"></lol-champion-portrait>
+        <lol-champion-portrait champion="Lucian" :url="portrait('Lucian')" size="large"></lol-champion-portrait>
+      </div>
+      <pre>
+        <code class="html">{{sample.size}}</code>
+      </pre>
 
-        <!--Properties-->
-        <h2>Properties</h2>
-        <table>
-          <thead>
-          <tr> <th>Property</th> <th>Description</th> <th>Type</th> <th>Default</th> </tr>
-          </thead>
-          <tbody>
-          <tr>
-            <td>champion</td><td>Data Dragon champion ID, such as <code>MonkeyKing</code> for Wukong</td><td>String</td><td>-</td>
-          </tr>
-          <tr>
-            <td>url</td><td>Custom portrait URL</td><td>String</td><td>-</td>
-          </tr>
-          <tr>
-            <td>size</td><td>Set size</td><td>String</td><td>"middle"</td>
-          </tr>
-          <tr>
-            <td>is-active</td><td>Define if it's active</td><td>Boolean</td><td>false</td>
-          </tr>
-          </tbody>
-        </table>
-      </template>
+      <h2>Active</h2>
+      <p>Use <code>is-active</code> to mark the selected portrait.</p>
+      <div class="sample">
+        <lol-champion-portrait champion="JarvanIV" :url="portrait('JarvanIV')" :is-active="false"></lol-champion-portrait>
+        <lol-champion-portrait style="margin-left: 14px;" champion="JarvanIV" :url="portrait('JarvanIV')" :is-active="true"></lol-champion-portrait>
+      </div>
+      <pre>
+        <code class="html">{{sample.active}}</code>
+      </pre>
+
+      <!--Properties-->
+      <h2>Properties</h2>
+      <table>
+        <thead>
+        <tr> <th>Property</th> <th>Description</th> <th>Type</th> <th>Default</th> </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>champion</td><td>Data Dragon champion ID, such as <code>MonkeyKing</code> for Wukong</td><td>String</td><td>-</td>
+        </tr>
+        <tr>
+          <td>url</td><td>Custom portrait URL</td><td>String</td><td>-</td>
+        </tr>
+        <tr>
+          <td>size</td><td>Set size</td><td>String</td><td>"middle"</td>
+        </tr>
+        <tr>
+          <td>is-active</td><td>Define if it's active</td><td>Boolean</td><td>false</td>
+        </tr>
+        </tbody>
+      </table>
     </doc-post>
   </div>
 </template>
 
 <script>
-  import LeagueUI from 'league-ui'
   import sample from "../../assets/samples/championPortrait"
   import champions, { patch } from "../../assets/samples/champions"
 
@@ -101,7 +97,6 @@
     data() {
       return {
         sample,
-        portraitAvailable: Boolean(LeagueUI.Components.LolChampionPortrait),
         selected: 'Nidalee',
         query: ''
       }
