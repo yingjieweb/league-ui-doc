@@ -12,6 +12,13 @@
         <code class="html">{{sample.basic}}</code>
       </pre>
 
+      <h2>Search</h2>
+      <div class="sample">
+        <label for="input-search-demo">Champion</label>
+        <lol-input id="input-search-demo" v-model="search" type="search" placeholder="Search champions"></lol-input>
+      </div>
+      <pre><code class="html">{{sample.search}}</code></pre>
+
       <!--Placeholder-->
       <h2>Placeholder</h2>
       <div class="sample">
@@ -89,7 +96,7 @@
           <td>width</td><td>Width of input</td><td>Number</td><td>200</td>
         </tr>
         <tr>
-          <td>rect</td><td>If it's a rectangle</td><td>Boolean</td><td>false</td>
+          <td>rect</td><td>If it's a rectangle</td><td>Boolean</td><td>true</td>
         </tr>
         </tbody>
       </table>
@@ -110,6 +117,7 @@
     data() {
       return {
         sample,
+        search: '',
         text: 'Hello League UI !'
       }
     }
@@ -120,6 +128,8 @@
   .doc-input {
     .sample {
       margin-bottom: 10px;
+      label { display: inline-block; margin-right: 8px; }
+      .lol-input-wrapper { margin: 4px 12px 4px 0; }
       .input {
         display: inline-block;
         margin-right: 8px;

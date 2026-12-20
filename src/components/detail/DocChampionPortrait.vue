@@ -8,7 +8,7 @@
         <div class="champion-select__controls">
           <label>
             Champion
-            <input v-model.trim="query" type="search" placeholder="Search champions">
+            <lol-input class="champion-search" v-model="query" type="search" placeholder="Search champions" :width="304"></lol-input>
           </label>
           <p aria-live="polite">Selected <strong>{{ selectedName }}</strong></p>
         </div>
@@ -106,7 +106,7 @@
         return champions.find(([id]) => id === this.selected)[1]
       },
       filteredChampions() {
-        const query = this.query.toLowerCase()
+        const query = this.query.trim().toLowerCase()
         return champions.filter(([id, name]) =>
           id.toLowerCase().includes(query) || name.toLowerCase().includes(query))
       }
@@ -140,14 +140,7 @@
         width: min(100%, 19rem);
       }
 
-      input {
-        width: 100%;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid #806b46;
-        background: #080e15;
-        color: inherit;
-        font: inherit;
-      }
+
     }
 
     &__grid {

@@ -1,4 +1,7 @@
 export default {
+  search: `
+<label for="champion-search">Champion</label>
+<lol-input id="champion-search" v-model="query" type="search" placeholder="Search champions"></lol-input>`,
   basic: `
 Bind String: <lol-input value="Hello League UI !"></lol-input>`,
   placeholder: `

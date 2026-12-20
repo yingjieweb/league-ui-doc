@@ -123,6 +123,10 @@ body {
 
 #app { min-height: 100vh; }
 #app :focus-visible { outline: 2px solid #8de2e7; outline-offset: 4px; }
+#app .lol-input-inner:focus-visible { outline: none; }
+@media (forced-colors: active) {
+  #app .lol-input-inner:focus-visible { outline: 2px solid Highlight; }
+}
 #main-content:focus { outline: none; }
 #app [id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
 
